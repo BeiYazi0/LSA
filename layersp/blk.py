@@ -344,7 +344,7 @@ def blk_score_global(args, model, tokenizer, device=torch.device("cuda:0")):
     ## mean
     all_layer_metric = torch.stack(all_layer_metric, dim=0)
     # print(all_layer_metric)
-    if args.layer == "blkb":
+    if args.layer == "lsab":
         attn_metric = torch.mean(all_layer_metric[:, :4], dim=1, keepdim=True)
         ffn_metric = torch.mean(all_layer_metric[:, 4:], dim=1, keepdim=True)
         all_layer_metric[:, :4] = attn_metric @ torch.ones(1, 4)
